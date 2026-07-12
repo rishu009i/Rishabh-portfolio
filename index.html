@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rishabh Kushwaha — Frontend Developer portfolio" />
+  <title>Rishabh Kushwaha — Frontend Developer</title>
+  <style>
+    :root { --ink:#f5f7ff; --muted:#b6bed6; --line:rgba(255,255,255,.16); --glass:rgba(18,23,48,.54); --cyan:#6ee7ff; --violet:#9f8cff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; overflow-x:hidden; color:var(--ink); font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#070914; }
+    .stage { min-height:100vh; position:relative; isolation:isolate; background:radial-gradient(circle at 20% 5%, #1e225b 0, transparent 30rem), radial-gradient(circle at 85% 20%, #16495b 0, transparent 27rem), radial-gradient(circle at 45% 95%, #302257 0, transparent 32rem), #070914; }
+    .orb { position:fixed; z-index:-1; border-radius:50%; filter:blur(1px); opacity:.75; pointer-events:none; animation:float 16s ease-in-out infinite alternate; }
+    .orb.one { width:21rem; height:21rem; left:-7rem; top:22%; background:radial-gradient(circle at 32% 28%,#9b8cff,transparent 28%),linear-gradient(145deg,#5ae8f8,#5f54ef); box-shadow:0 0 95px #6a63e899; }
+    .orb.two { width:14rem; height:14rem; right:-3rem; top:62%; background:linear-gradient(135deg,#67e8f9,#8b5cf6); box-shadow:0 0 80px #22d3ee77; animation-delay:-8s; }
+    .grain { position:fixed; inset:0; z-index:-1; opacity:.045; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
+    .shell { width:min(1120px, calc(100% - 2rem)); margin:auto; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 0; }
+    .brand { color:var(--ink); font-weight:800; letter-spacing:-.04em; text-decoration:none; font-size:1.1rem; }
+    .brand span { color:var(--cyan); }
+    .nav-links { display:flex; gap:1.25rem; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:.9rem; transition:.2s; }
+    .nav-links a:hover { color:#fff; }
+    .glass { background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.045)); border:1px solid var(--line); box-shadow:inset 1px 1px 0 rgba(255,255,255,.17), 0 22px 60px rgba(0,0,0,.22); backdrop-filter:blur(22px) saturate(145%); -webkit-backdrop-filter:blur(22px) saturate(145%); border-radius:28px; }
+    .hero { min-height:76vh; display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:2rem; padding:4rem 0 5rem; }
+    .eyebrow { color:var(--cyan); font-size:.77rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { margin:.65rem 0 1.25rem; max-width:760px; font-size:clamp(3.3rem,8vw,6.9rem); line-height:.91; letter-spacing:-.075em; }
+    h1 em { font-style:normal; background:linear-gradient(100deg,#fff 25%,#8cecf7 55%,#a996ff); -webkit-background-clip:text; color:transparent; }
+    .lead { max-width:600px; color:var(--muted); font-size:1.06rem; }
+    .buttons { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:2rem; }
+    .button { display:inline-flex; align-items:center; gap:.5rem; padding:.78rem 1.1rem; color:#07101e; background:#eafcff; border-radius:999px; font-weight:750; text-decoration:none; transition:transform .2s, box-shadow .2s; }
+    .button:hover { transform:translateY(-3px); box-shadow:0 12px 28px #6ee7ff44; }
+    .button.ghost { color:#fff; background:rgba(255,255,255,.09); border:1px solid var(--line); }
+    .profile { padding:1rem; transform:perspective(900px) rotateY(-9deg) rotateX(3deg); transition:transform .4s ease; }
+    .profile:hover { transform:perspective(900px) rotateY(-2deg) rotateX(0); }
+    .profile-inner { min-height:350px; padding:1.6rem; display:flex; flex-direction:column; justify-content:space-between; border-radius:20px; background:linear-gradient(145deg,rgba(99,213,255,.28),rgba(130,90,255,.13) 50%,rgba(255,255,255,.1)); }
+    .code-icon { width:76px; height:76px; display:grid; place-items:center; border-radius:23px; font:bold 2.2rem/1 ui-monospace,monospace; color:#dffcff; background:linear-gradient(145deg,#146b86,#513da7); box-shadow:inset 2px 2px 6px #fff2, 0 14px 25px #0004; }
+    .status { display:flex; align-items:center; gap:.55rem; color:#d9e7ff; font-size:.86rem; }
+    .dot { width:.55rem; height:.55rem; border-radius:50%; background:#8cf8c5; box-shadow:0 0 13px #8cf8c5; }
+    .mini { color:#c9d5f2; font-size:.85rem; }
+    section { padding:4rem 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+    h2 { margin:.2rem 0 0; font-size:clamp(2rem,4vw,3rem); line-height:1; letter-spacing:-.055em; }
+    .section-copy { color:var(--muted); max-width:470px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    .card { padding:1.35rem; min-height:180px; transition:transform .28s ease, border-color .28s; }
+    .card:hover { transform:translateY(-7px) rotateX(2deg); border-color:#8be8fc88; }
+    .card h3 { margin:.7rem 0 .45rem; font-size:1.1rem; }
+    .card p { margin:0; color:var(--muted); font-size:.91rem; }
+    .icon { font-size:1.45rem; }
+    .skills { display:flex; flex-wrap:wrap; gap:.65rem; padding:1.2rem; }
+    .chip { padding:.52rem .8rem; border-radius:999px; color:#e7efff; border:1px solid rgba(255,255,255,.13); background:rgba(255,255,255,.07); font-size:.88rem; }
+    .timeline { display:grid; gap:1rem; }
+    .role { display:grid; grid-template-columns:150px 1fr; gap:1.5rem; padding:1.5rem; }
+    .date { color:var(--cyan); font-size:.84rem; font-weight:750; }
+    .role h3 { margin:0; font-size:1.2rem; }
+    .role h3 span { color:var(--muted); font-weight:500; }
+    .role ul { padding-left:1.15rem; margin:.85rem 0 0; color:var(--muted); }
+    .project { padding:1.75rem; display:grid; grid-template-columns:1fr auto; gap:2rem; overflow:hidden; position:relative; }
+    .project::after { content:"⌘"; position:absolute; right:1.3rem; bottom:-3.7rem; color:#c7f5ff15; font-size:13rem; font-weight:800; }
+    .project h3 { margin:0 0 .6rem; font-size:1.5rem; }
+    .project p { color:var(--muted); max-width:660px; }
+    .project-tags { display:flex; flex-wrap:wrap; gap:.45rem; margin-top:1rem; }
+    .project-tags span { padding:.35rem .55rem; border-radius:.45rem; background:#9ceeff17; color:#b7f5ff; font:.77rem ui-monospace,monospace; }
+    .project-number { font-size:4.8rem; line-height:.9; color:#ffffff14; font-weight:850; }
+    .contact { text-align:center; padding:4rem 1.5rem; margin:4rem 0 2rem; }
+    .contact h2 { max-width:650px; margin:0 auto 1rem; }
+    .contact p { color:var(--muted); max-width:510px; margin:0 auto 1.5rem; }
+    footer { display:flex; justify-content:space-between; padding:1rem 0 2rem; color:#8c95ad; font-size:.82rem; }
+    @keyframes float { to { transform:translate3d(2rem,-3rem,0) scale(1.12); } }
+    @media (max-width:760px) { .nav-links { display:none; } .hero { grid-template-columns:1fr; min-height:auto; padding-top:3rem; } .profile { max-width:430px; transform:none; } .grid { grid-template-columns:1fr; } .role { grid-template-columns:1fr; gap:.55rem; } .project { grid-template-columns:1fr; } .project-number { display:none; } .section-head { display:block; } footer { gap:1rem; flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="orb one"></div><div class="orb two"></div><div class="grain"></div>
+    <div class="shell">
+      <nav><a class="brand" href="#top">rishabh<span>.</span></a><div class="nav-links"><a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+      <section class="hero" id="top">
+        <div><div class="eyebrow">Frontend Developer · React.js</div><h1>I make <em>digital experiences</em> feel effortless.</h1><p class="lead">I’m Rishabh Kushwaha, a frontend developer focused on responsive, high-performing web interfaces built with React and modern JavaScript.</p><div class="buttons"><a class="button" href="mailto:rishabhkushwaha5555@gmail.com">Let’s work together <span>↗</span></a><a class="button ghost" href="https://github.com/rishabhkushwaha" target="_blank" rel="noreferrer">View GitHub</a><a class="button ghost" href="https://www.linkedin.com/in/rishabh-kushwaha-191741327/" target="_blank" rel="noreferrer">LinkedIn</a></div></div>
+        <aside class="profile glass"><div class="profile-inner"><div class="code-icon">&lt;/&gt;</div><div><div class="status"><span class="dot"></span> Open to opportunities</div><p class="mini">React.js · JavaScript · HTML5 · CSS3</p></div></div></aside>
+      </section>
+      <section id="about"><div class="section-head"><div><div class="eyebrow">01 / About</div><h2>Thoughtful code,<br>human interfaces.</h2></div><p class="section-copy">I enjoy translating ideas into clear, accessible products—balancing polished interaction design with maintainable frontend engineering.</p></div><div class="grid"><article class="card glass"><div class="icon">✦</div><h3>Responsive by default</h3><p>Fluid experiences that work elegantly across mobile, tablet, and desktop screens.</p></article><article class="card glass"><div class="icon">◌</div><h3>Component-minded</h3><p>Reusable React UI components that improve consistency and maintainability.</p></article><article class="card glass"><div class="icon">↗</div><h3>Always improving</h3><p>A quick learner who enjoys debugging, refining performance, and exploring new tools.</p></article></div></section>
+      <section><div class="section-head"><div><div class="eyebrow">02 / Toolkit</div><h2>Tools I use to<br>bring ideas alive.</h2></div></div><div class="skills glass"><span class="chip">React.js</span><span class="chip">JavaScript ES6+</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">MongoDB</span><span class="chip">REST APIs</span><span class="chip">Git & GitHub</span><span class="chip">Responsive Design</span><span class="chip">Cross-browser QA</span></div></section>
+      <section id="work"><div class="section-head"><div><div class="eyebrow">03 / Experience</div><h2>Learning by<br>building for real.</h2></div></div><div class="timeline"><article class="role glass"><div class="date">JAN 2024 — MAR 2024</div><div><h3>Frontend Development Intern <span>· iStudio Technologies</span></h3><ul><li>Developed responsive web interfaces with React.js, HTML5, and CSS3.</li><li>Built reusable UI components to improve code maintainability.</li><li>Collaborated on project-based learning and practical problem solving.</li><li>Used Git and GitHub for version control and code management.</li></ul></div></article></div></section>
+      <section id="projects"><div class="section-head"><div><div class="eyebrow">04 / Selected work</div><h2>A storefront built<br>to feel seamless.</h2></div></div><article class="project glass"><div><h3>E-Commerce Website</h3><p>A responsive shopping interface with dynamic product rendering and a layout optimized for an intuitive experience across devices and browsers.</p><div class="project-tags"><span>React.js</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span></div></div><div class="project-number">01</div></article></section>
+      <section class="contact glass" id="contact"><div class="eyebrow">05 / Contact</div><h2>Have an idea worth building?</h2><p>I’m ready to contribute to thoughtful products and frontend teams. Let’s start a conversation.</p><div class="buttons" style="justify-content:center"><a class="button" href="mailto:rishabhkushwaha5555@gmail.com">rishabhkushwaha5555@gmail.com</a><a class="button ghost" href="tel:+919031714494">+91 9031714494</a><a class="button ghost" href="https://www.linkedin.com/in/rishabh-kushwaha-191741327/" target="_blank" rel="noreferrer">Connect on LinkedIn</a></div></section>
+      <footer><span>© 2026 Rishabh Kushwaha</span><span>Designed & built with a little depth.</span></footer>
+    </div>
+  </main>
+</body>
+</html>
