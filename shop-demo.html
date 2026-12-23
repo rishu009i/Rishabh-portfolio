@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop UI</title>
+  <style>/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial;
+  line-height: 1.4;
+  color: #222;
+  background: #f7f7f7;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Navbar */
+.navbar {
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #111;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-links a {
+  color: #555;
+  text-decoration: none;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+
+.nav-links a:hover {
+  background: #f0f0f0;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+}
+
+.icon-button {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Hero slider */
+.hero-slider {
+  margin-top: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides {
+  position: relative;
+  height: 360px;
+  border-radius: 8px;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide-content {
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  padding: 1.25rem;
+  border-radius: 8px;
+  max-width: 380px;
+}
+
+.slide h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 0.7rem;
+  background: #ff6b6b;
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.8);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.slider-btn.prev {
+  left: 12px;
+}
+
+.slider-btn.next {
+  right: 12px;
+}
+
+/* Categories */
+.categories h2 {
+  margin-bottom: 0.75rem;
+}
+
+.category-row {
+  display: flex;
+  gap: 0.75rem;
+  overflow: auto;
+  padding-bottom: 0.5rem;
+}
+
+.category-card {
+  min-width: 140px;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  text-align: center;
+  flex: 0 0 auto;
+}
+
+/* Products */
+.latest-products h2 {
+  margin: 1.25rem 0 0.75rem;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1rem;
+}
+
+.product {
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.product-img {
+  height: 160px;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 0.6rem;
+}
+
+.product h3 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.price {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* Features */
+.features {
+  margin: 1.5rem 0;
+}
+
+.feature-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.feature {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  flex: 1;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.feature .icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: 2rem;
+  background: #111;
+  color: #fff;
+  padding: 1.25rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.footer-col {
+  max-width: 320px;
+}
+
+.footer-col h4 {
+  margin-bottom: 0.5rem;
+}
+
+.footer-col a {
+  display: block;
+  color: #ddd;
+  text-decoration: none;
+  margin-bottom: 0.35rem;
+}
+
+.newsletter {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.newsletter input {
+  padding: 0.4rem;
+  border-radius: 6px;
+  border: 0;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 0.75rem;
+  color: #bbb;
+  font-size: 0.9rem;
+}
+
+/* Scroll to top button */
+#scrollTop {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  border: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 60;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .feature-row {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .slides {
+    height: 220px;
+  }
+
+  .product-img {
+    height: 120px;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.demo-banner{padding:.65rem 1rem;background:#111;color:#fff;font-size:.9rem;text-align:center}.demo-banner a{color:#9de4ff;margin-right:1rem}.slide{pointer-events:none}.slide.active{pointer-events:auto}.slider-btn.prev:before{content:"‹"}.slider-btn.next:before{content:"›"}#scrollTop:before{content:"↑"}@media(max-width:520px){.nav-inner{flex-wrap:wrap}.nav-actions{max-width:100%}.search{min-width:0;max-width:100%}.footer-inner{flex-direction:column}.slide{padding:2.6rem 2.8rem}.slide-content{padding:.6rem}.slide h1{font-size:1.1rem}}</style>
+</head>
+<body><div class="demo-banner"><a href="./">← Back to portfolio</a> Shop UI · Frontend demonstration (no real purchases)</div>
+  <header class="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#">ShopLogo</a>
+        <nav class="nav-links">
+          <a href="#categories">Categories</a>
+          <a href="#latest">Latest</a>
+          <a href="#features">Features</a>
+        </nav>
+        <div class="nav-actions">
+          <input class="search" type="search" placeholder="Search products...">
+          <button class="icon-button"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Sliders -->
+    <section class="hero-slider" aria-label="Promotions">
+      <div class="slides">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1600&auto=format&fit=crop')">
+          <div class="slide-content">
+            <h1>Spring Collection</h1>
+            <p>New arrivals - limited time offer</p>
+            <a class="btn" href="#latest">Shop Now</a>
+          </div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1526178619083-2e5b4c2f0b2b?q=80&w=1600&auto=format&fit=crop')">
+          <div class="slide-content">
+            <h1>Outdoor Essentials</h1>
+            <p>Gear up for adventure</p>
+            <a class="btn" href="#categories">Explore</a>
+          </div>
+        </div>
+      </div>
+      <button class="slider-btn prev" aria-label="Previous slide"></button>
+      <button class="slider-btn next" aria-label="Next slide"></button>
+    </section>
+
+    <!-- Shop by Category -->
+    <section id="categories" class="categories container">
+      <h2>Shop by Category</h2>
+      <div class="category-row">
+        <div class="category-card">Electronics</div>
+        <div class="category-card">Home</div>
+        <div class="category-card">Fashion</div>
+        <div class="category-card">Sports</div>
+        <div class="category-card">Beauty</div>
+      </div>
+    </section>
+
+    <!-- Latest Products -->
+    <section id="latest" class="latest-products container">
+      <h2>Latest Products</h2>
+      <div class="products-grid">
+        <article class="product">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542293787938-c9e299b8802d?q=80&w=800&auto=format&fit=crop')"></div>
+          <h3>Wireless Headphones</h3>
+          <p class="price">$99</p>
+        </article>
+        <article class="product">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=800&auto=format&fit=crop')"></div>
+          <h3>Stylish Chair</h3>
+          <p class="price">$149</p>
+        </article>
+        <article class="product">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop')"></div>
+          <h3>Running Shoes</h3>
+          <p class="price">$79</p>
+        </article>
+        <article class="product">
+          <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop')"></div>
+          <h3>Skincare Set</h3>
+          <p class="price">$39</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features container">
+      <h2>Why Shop With Us</h2>
+      <div class="feature-row">
+        <div class="feature">
+          <div class="icon">🚚</div>
+          <h4>Free Shipping</h4>
+          <p>On orders over $50</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🔒</div>
+          <h4>Secure Payment</h4>
+          <p>Trusted checkout</p>
+        </div>
+        <div class="feature">
+          <div class="icon">⭐</div>
+          <h4>Top Rated</h4>
+          <p>Quality guaranteed</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <h4>About</h4>
+          <p>Simple demo shop layout.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Help</h4>
+          <a href="#">Support</a>
+          <a href="#">Shipping</a>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <form class="newsletter" onsubmit="return false">
+            <input type="email" placeholder="Your email">
+            <button class="btn" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 Shop Demo</div>
+    </div>
+  </footer>
+
+  <button id="scrollTop" title="Scroll to top"></button>
+  <script>document.addEventListener('DOMContentLoaded', function() {
+  // Simple hero slider
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  
+  if (slides.length) {
+    let idx = 0;
+    let timer = null;
+    
+    const show = (i) => {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[i].classList.add('active');
+    };
+    
+    const next = () => {
+      idx = (idx + 1) % slides.length;
+      show(idx);
+    };
+    
+    const prev = () => {
+      idx = (idx - 1 + slides.length) % slides.length;
+      show(idx);
+    };
+    
+    const start = () => {
+      if (!timer) {
+        timer = setInterval(next, 5000);
+      }
+    };
+    
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+    
+    // Button controls
+    document.querySelectorAll('.slider-btn.next, .slider-btn.prev').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (e.currentTarget.classList.contains('next')) {
+          next();
+        } else {
+          prev();
+        }
+        start();
+      });
+    });
+    
+    // Pause on hover
+    const sliderEl = document.querySelector('.hero-slider');
+    sliderEl.addEventListener('mouseenter', stop);
+    sliderEl.addEventListener('mouseleave', start);
+    
+    show(idx);
+    start();
+  }
+  
+  // Scroll to top button
+  const scrollBtn = document.getElementById('scrollTop');
+  if (scrollBtn) {
+    const onScroll = () => {
+      if (window.scrollY > 300) {
+        scrollBtn.style.display = 'flex';
+      } else {
+        scrollBtn.style.display = 'none';
+      }
+    };
+    
+    window.addEventListener('scroll', onScroll);
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    onScroll();
+  }
+});
+</script>
+</body>
+</html>
